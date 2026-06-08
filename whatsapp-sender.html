@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>إرسال واتساب جماعي</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green: #25D366;
+    --dark-green: #128C7E;
+    --bg: #0a0f0d;
+    --card: #111a15;
+    --border: #1e3327;
+    --text: #e8f5e9;
+    --muted: #6b8f73;
+    --accent: #25D366;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Cairo', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 16px;
+    background-image:
+      radial-gradient(ellipse 60% 40% at 80% 10%, rgba(37,211,102,0.07) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 50% at 10% 80%, rgba(18,140,126,0.06) 0%, transparent 60%);
+  }
+
+  header {
+    text-align: center;
+    margin-bottom: 40px;
+  }
+
+  .logo {
+    width: 64px;
+    height: 64px;
+    background: linear-gradient(135deg, var(--green), var(--dark-green));
+    border-radius: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 16px;
+    font-size: 32px;
+    box-shadow: 0 0 40px rgba(37,211,102,0.3);
+  }
+
+  h1 {
+    font-size: 28px;
+    font-weight: 900;
+    letter-spacing: -0.5px;
+    color: #fff;
+  }
+
+  h1 span { color: var(--green); }
+
+  .subtitle {
+    color: var(--muted);
+    font-size: 14px;
+    margin-top: 6px;
+  }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 28px;
+    width: 100%;
+    max-width: 600px;
+    margin-bottom: 20px;
+  }
+
+  .card-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--green);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  textarea, input[type="text"] {
+    width: 100%;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    color: var(--text);
+    font-family: 'Cairo', sans-serif;
+    font-size: 14px;
+    padding: 14px 16px;
+    outline: none;
+    resize: vertical;
+    transition: border-color 0.2s;
+    direction: rtl;
+  }
+
+  textarea:focus, input[type="text"]:focus {
+    border-color: var(--green);
+    box-shadow: 0 0 0 3px rgba(37,211,102,0.08);
+  }
+
+  textarea { min-height: 110px; }
+
+  .numbers-area {
+    min-height: 130px;
+    font-size: 13px;
+    line-height: 1.9;
+  }
+
+  .hint {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 8px;
+  }
+
+  .numbers-list {
+    margin-top: 16px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .num-tag {
+    background: rgba(37,211,102,0.1);
+    border: 1px solid rgba(37,211,102,0.25);
+    color: var(--green);
+    font-size: 12px;
+    padding: 4px 12px;
+    border-radius: 50px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    animation: pop 0.2s ease;
+  }
+
+  @keyframes pop {
+    from { transform: scale(0.8); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+
+  .num-tag button {
+    background: none;
+    border: none;
+    color: var(--muted);
+    cursor: pointer;
+    font-size: 14px;
+    line-height: 1;
+    padding: 0;
+    transition: color 0.2s;
+  }
+  .num-tag button:hover { color: #ff5c5c; }
+
+  .controls {
+    display: flex;
+    gap: 10px;
+    margin-top: 12px;
+  }
+
+  .btn-add {
+    background: rgba(37,211,102,0.12);
+    border: 1px solid rgba(37,211,102,0.3);
+    color: var(--green);
+    padding: 10px 20px;
+    border-radius: 10px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .btn-add:hover {
+    background: rgba(37,211,102,0.2);
+    transform: translateY(-1px);
+  }
+
+  .btn-clear {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    padding: 10px 16px;
+    border-radius: 10px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .btn-clear:hover { color: #ff5c5c; border-color: #ff5c5c; }
+
+  .send-btn {
+    width: 100%;
+    max-width: 600px;
+    padding: 18px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, var(--green), var(--dark-green));
+    border: none;
+    color: #fff;
+    font-family: 'Cairo', sans-serif;
+    font-size: 17px;
+    font-weight: 900;
+    cursor: pointer;
+    transition: all 0.25s;
+    box-shadow: 0 8px 30px rgba(37,211,102,0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    letter-spacing: 0.3px;
+  }
+
+  .send-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 40px rgba(37,211,102,0.35);
+  }
+
+  .send-btn:active { transform: scale(0.98); }
+
+  .send-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    transform: none;
+  }
+
+  .progress-card {
+    display: none;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 24px 28px;
+    width: 100%;
+    max-width: 600px;
+    margin-top: 20px;
+  }
+
+  .progress-card.visible { display: block; }
+
+  .progress-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 14px;
+  }
+
+  .progress-bar-bg {
+    background: rgba(255,255,255,0.06);
+    border-radius: 50px;
+    height: 8px;
+    overflow: hidden;
+    margin-bottom: 12px;
+  }
+
+  .progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--green), var(--dark-green));
+    border-radius: 50px;
+    transition: width 0.4s ease;
+    width: 0%;
+  }
+
+  .progress-log {
+    font-size: 12px;
+    color: var(--muted);
+    max-height: 120px;
+    overflow-y: auto;
+    line-height: 2;
+  }
+
+  .log-item { display: flex; align-items: center; gap: 8px; }
+  .log-item.sent { color: var(--green); }
+  .log-item.waiting { color: #ffd54f; }
+
+  .counter {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+  }
+
+  .count-badge {
+    background: rgba(37,211,102,0.12);
+    border: 1px solid rgba(37,211,102,0.2);
+    color: var(--green);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 50px;
+  }
+
+  .delay-note {
+    background: rgba(255, 213, 79, 0.07);
+    border: 1px solid rgba(255, 213, 79, 0.2);
+    border-radius: 12px;
+    padding: 12px 16px;
+    color: #ffd54f;
+    font-size: 12px;
+    margin-top: 14px;
+    line-height: 1.7;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">📲</div>
+  <h1>إرسال <span>واتساب</span> جماعي</h1>
+  <p class="subtitle">أرسل نفس الرسالة لأكثر من رقم بضغطة واحدة</p>
+</header>
+
+<!-- الأرقام -->
+<div class="card">
+  <div class="card-title">📋 أرقام المستلمين</div>
+  <textarea class="numbers-area" id="numbersInput" placeholder="أدخل الأرقام هنا، كل رقم في سطر أو مفصول بفاصلة&#10;مثال:&#10;966501234567&#10;966509876543"></textarea>
+  <p class="hint">ابدأ الأرقام بكود الدولة بدون + (مثل: 966 للسعودية، 971 للإمارات)</p>
+  <div class="controls">
+    <button class="btn-add" onclick="parseNumbers()">➕ إضافة الأرقام</button>
+    <button class="btn-clear" onclick="clearNumbers()">🗑 مسح الكل</button>
+  </div>
+  <div class="numbers-list" id="numbersList"></div>
+</div>
+
+<!-- الرسالة -->
+<div class="card">
+  <div class="card-title">✉️ نص الرسالة</div>
+  <textarea id="messageInput" placeholder="اكتب رسالتك هنا..."></textarea>
+</div>
+
+<!-- زر الإرسال -->
+<button class="send-btn" id="sendBtn" onclick="startSending()" disabled>
+  <span>📤</span> إرسال للجميع
+</button>
+
+<!-- شريط التقدم -->
+<div class="progress-card" id="progressCard">
+  <div class="counter">
+    <div class="progress-title">جارٍ الإرسال...</div>
+    <div class="count-badge" id="countBadge">0 / 0</div>
+  </div>
+  <div class="progress-bar-bg">
+    <div class="progress-bar-fill" id="progressFill"></div>
+  </div>
+  <div class="progress-log" id="progressLog"></div>
+  <div class="delay-note">
+    ⚠️ سيفتح واتساب ويب لكل رقم تلقائياً — تأكد من السماح بالنوافذ المنبثقة في المتصفح
+  </div>
+</div>
+
+<script>
+  let numbers = [];
+
+  function parseNumbers() {
+    const raw = document.getElementById('numbersInput').value;
+    const parsed = raw
+      .split(/[\n,،\s]+/)
+      .map(n => n.replace(/\D/g, ''))
+      .filter(n => n.length >= 7);
+
+    parsed.forEach(n => {
+      if (!numbers.includes(n)) numbers.push(n);
+    });
+
+    document.getElementById('numbersInput').value = '';
+    renderTags();
+    updateSendBtn();
+  }
+
+  function renderTags() {
+    const list = document.getElementById('numbersList');
+    list.innerHTML = '';
+    numbers.forEach((n, i) => {
+      const tag = document.createElement('div');
+      tag.className = 'num-tag';
+      tag.innerHTML = `<span>+${n}</span><button onclick="removeNumber(${i})">×</button>`;
+      list.appendChild(tag);
+    });
+  }
+
+  function removeNumber(i) {
+    numbers.splice(i, 1);
+    renderTags();
+    updateSendBtn();
+  }
+
+  function clearNumbers() {
+    numbers = [];
+    renderTags();
+    updateSendBtn();
+  }
+
+  function updateSendBtn() {
+    const msg = document.getElementById('messageInput').value.trim();
+    document.getElementById('sendBtn').disabled = numbers.length === 0 || msg.length === 0;
+  }
+
+  document.getElementById('messageInput').addEventListener('input', updateSendBtn);
+
+  async function startSending() {
+    const message = document.getElementById('messageInput').value.trim();
+    if (!message || numbers.length === 0) return;
+
+    const total = numbers.length;
+    const progressCard = document.getElementById('progressCard');
+    const progressFill = document.getElementById('progressFill');
+    const progressLog = document.getElementById('progressLog');
+    const countBadge = document.getElementById('countBadge');
+
+    progressCard.classList.add('visible');
+    progressLog.innerHTML = '';
+    document.getElementById('sendBtn').disabled = true;
+
+    for (let i = 0; i < total; i++) {
+      const num = numbers[i];
+      const url = `https://wa.me/${num}?text=${encodeURIComponent(message)}`;
+
+      // log
+      const item = document.createElement('div');
+      item.className = 'log-item waiting';
+      item.innerHTML = `⏳ جارٍ فتح +${num}`;
+      progressLog.appendChild(item);
+      progressLog.scrollTop = progressLog.scrollHeight;
+
+      window.open(url, '_blank');
+
+      await delay(2500);
+
+      item.className = 'log-item sent';
+      item.innerHTML = `✅ تم فتح +${num}`;
+
+      const pct = Math.round(((i + 1) / total) * 100);
+      progressFill.style.width = pct + '%';
+      countBadge.textContent = `${i + 1} / ${total}`;
+    }
+
+    document.getElementById('sendBtn').disabled = false;
+
+    const done = document.createElement('div');
+    done.className = 'log-item sent';
+    done.innerHTML = `🎉 تم الانتهاء من ${total} رقم`;
+    progressLog.appendChild(done);
+  }
+
+  function delay(ms) {
+    return new Promise(resolve => setTimeout(resolve, ms));
+  }
+</script>
+</body>
+</html>
